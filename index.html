@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#2b405b;--muted:#a7b7cc;--text:#edf4ff;--mint:#83e0b2;--blue:#8fc5ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1d3b54,transparent 42%),radial-gradient(ellipse at 95% 20%,#1d463c,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
 main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:58px 0 36px}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.18em;font-weight:800}h1{font-size:clamp(32px,6vw,48px);line-height:1.15;margin:10px 0}.intro{color:var(--muted);max-width:620px}.date{color:var(--muted);font-size:14px;margin-top:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:34px 0}.module{display:flex;flex-direction:column;min-height:250px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(27,47,70,.96),rgba(16,29,45,.96));text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}.module:hover{transform:translateY(-3px);border-color:#7897b5}.module.ledger{background:linear-gradient(145deg,rgba(29,62,49,.96),rgba(17,35,30,.96))}.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#25445a;font-size:25px}.ledger .icon{background:#28513e}h2{font-size:23px;margin:18px 0 5px}.desc{color:var(--muted);margin:0}.go{margin-top:auto;padding-top:22px;color:var(--mint);font-weight:750}.ledger .go{color:#a8e8bd}.note{border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);background:rgba(15,28,44,.7);font-size:14px}.footer{text-align:center;color:#71839b;font-size:12px;margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:34px 0}.module{display:flex;flex-direction:column;min-height:250px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(27,47,70,.96),rgba(16,29,45,.96));text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}.module:hover{transform:translateY(-3px);border-color:#7897b5}.module.ledger{background:linear-gradient(145deg,rgba(29,62,49,.96),rgba(17,35,30,.96))}.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#25445a;font-size:25px}.ledger .icon{background:#28513e}h2{font-size:23px;margin:18px 0 5px}.desc{color:var(--muted);margin:0}.go{margin-top:auto;padding-top:22px;color:var(--mint);font-weight:750}.ledger .go{color:#a8e8bd}.daily{margin:28px 0 34px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(25,45,65,.96),rgba(15,29,44,.96))}.daily-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.daily h2{margin:0;font-size:22px}.daily-sub{color:var(--muted);font-size:14px;margin:4px 0 16px}.progress{height:10px;background:#2a3c55;border-radius:10px;overflow:hidden;margin:10px 0 16px}.progress span{display:block;height:100%;width:0;background:var(--mint);transition:width .2s}.goal-form{display:flex;gap:9px;margin:14px 0}.goal-form input{flex:1;min-width:0;background:#0b1524;border:1px solid #3a506d;border-radius:9px;padding:11px;color:var(--text);font:inherit}.goal-form button{border:0;border-radius:9px;padding:10px 16px;background:var(--mint);color:#10251b;font-weight:800;cursor:pointer}.goal-list{display:grid;gap:8px}.goal-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,19,32,.45)}.goal-item input{width:18px;height:18px;accent-color:var(--mint)}.goal-item.done span{text-decoration:line-through;color:var(--muted)}.goal-item span{flex:1}.goal-item button{border:0;background:transparent;color:#a7b7cc;font-size:18px;cursor:pointer}.goal-empty{color:var(--muted);font-size:14px;padding:12px 0}.note{border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);background:rgba(15,28,44,.7);font-size:14px}.footer{text-align:center;color:#71839b;font-size:12px;margin-top:34px}
 @media(max-width:650px){main{padding-top:38px}.grid{grid-template-columns:1fr}.module{min-height:220px}}
 </style>
 </head>
@@ -17,6 +17,7 @@ main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:58px 0 36px}.eyebr
 <h1>个人管理中心</h1>
 <p class="intro">欢迎回来。把日常训练和收支记录放在一个地方，选择下面的模块即可开始使用。</p>
 <div class="date" id="today"></div>
+<section class="daily"><div class="daily-head"><h2>🎯 每日目标与完成情况</h2><strong id="goal-count">0 / 0 已完成</strong></div><p class="daily-sub">把今天想完成的事情列出来，完成一项就勾选一项。</p><div class="progress"><span id="goal-progress"></span></div><form class="goal-form" id="goal-form"><input id="goal-input" maxlength="80" placeholder="例如：运动 30 分钟、阅读 20 页" aria-label="新增每日目标" required><button type="submit">添加目标</button></form><div class="goal-list" id="goal-list"></div></section>
 <section class="grid" aria-label="个人管理工具">
 <a class="module" href="fitness.html">
 <div class="icon" aria-hidden="true">🏃</div>
@@ -34,5 +35,21 @@ main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:58px 0 36px}.eyebr
 <div class="note">数据说明：两个工具分别保存在当前浏览器中，不会自动跨设备同步。建议定期在各模块导出 CSV 备份；清理浏览器数据前请先备份。</div>
 <div class="footer">个人管理中心 · 简单记录，持续改善</div>
 </main>
-<script>document.getElementById('today').textContent=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());</script>
+<script>document.getElementById('today').textContent=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
+const GOAL_KEY='personal-daily-goals-v1';
+const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let dailyGoals={};try{dailyGoals=JSON.parse(localStorage.getItem(GOAL_KEY)||'{}')||{}}catch{dailyGoals={}}
+const goalsForToday=()=>dailyGoals[todayKey()]||(dailyGoals[todayKey()]=[]);
+const safeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveGoals(){localStorage.setItem(GOAL_KEY,JSON.stringify(dailyGoals))}
+function renderGoals(){
+ const list=goalsForToday(),done=list.filter(x=>x.done).length,total=list.length;
+ document.getElementById('goal-count').textContent=done+' / '+total+' 已完成';
+ document.getElementById('goal-progress').style.width=(total?done/total*100:0)+'%';
+ document.getElementById('goal-list').innerHTML=total?list.map((g,i)=>'<label class="goal-item '+(g.done?'done':'')+'"><input type="checkbox" data-index="'+i+'" '+(g.done?'checked':'')+'><span>'+safeText(g.text)+'</span><button type="button" data-delete="'+i+'" aria-label="删除目标">×</button></label>').join(''):'<div class="goal-empty">今天还没有目标。添加一项小目标，开始行动吧！</div>';
+}
+document.getElementById('goal-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('goal-input'),value=input.value.trim();if(!value)return;goalsForToday().push({text:value,done:false});saveGoals();input.value='';renderGoals()});
+document.getElementById('goal-list').addEventListener('change',e=>{if(e.target.matches('input[type="checkbox"][data-index]')){const item=goalsForToday()[Number(e.target.dataset.index)];if(item){item.done=e.target.checked;saveGoals();renderGoals()}}});
+document.getElementById('goal-list').addEventListener('click',e=>{const b=e.target.closest('button[data-delete]');if(b){goalsForToday().splice(Number(b.dataset.delete),1);saveGoals();renderGoals()}});
+renderGoals();</script>
 </body></html>
